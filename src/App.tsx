@@ -293,7 +293,7 @@ export default function App() {
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-display font-black text-2xl tracking-tight bg-clip-text bg-gradient-to-r from-slate-900 via-indigo-950 to-indigo-600 dark:from-white dark:via-indigo-200 dark:to-purple-400">
-                  aistockmap
+                  VenaMap
                 </span>
                 <span className="text-[10px] bg-gradient-to-r from-indigo-600 to-violet-600 font-black text-white px-2 py-0.5 rounded-full tracking-wider leading-none shadow-sm shadow-indigo-600/20 animate-pulse">
                   PRO MAX
