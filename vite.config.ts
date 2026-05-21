@@ -5,7 +5,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: process.env.NODE_ENV === 'production' ? '/AlphaMap.github.io/' : '/',
+    base: process.env.NODE_ENV === 'production' ? '/VenaMap.github.io/' : '/',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
