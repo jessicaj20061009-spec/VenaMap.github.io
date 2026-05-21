@@ -1,0 +1,676 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  
+  --animate-fade-in: fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-scale-in: scale-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  --animate-pulse-subtle: pulse-subtle 2.5s infinite ease-in-out;
+  --animate-shimmer: shimmer 1.8s infinite linear;
+  
+  --shadow-premium: 0 4px 30px rgba(0, 0, 0, 0.015);
+  --shadow-premium-hover: 0 12px 40px rgba(79, 70, 229, 0.05);
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.03);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.93; transform: scale(1.015); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Custom premium scrollbar styling */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #E2E8F0;
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
+}
+
+/* Luxury card patterns */
+.premium-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(241, 245, 249, 0.80);
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.015);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.premium-card:hover {
+  border-color: rgba(79, 70, 229, 0.12);
+  box-shadow: 0 12px 40px rgba(79, 70, 229, 0.04);
+  transform: translateY(-2px);
+}
+
+/* Glass UI card */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.01);
+}
+
+/* Beautiful Premium Markdown Typography System */
+.markdown-body {
+  font-family: inherit;
+  color: #334155; /* Slate-700 */
+}
+
+.markdown-body h1 {
+  font-family: "Outfit", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f172a; /* Slate-900 */
+  margin-top: 1.5rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #f1f5f9;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.markdown-body h2 {
+  font-family: "Outfit", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1e1b4b; /* Indigo-950 */
+  margin-top: 1.4rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid #f1f5f9;
+  line-height: 1.3;
+}
+
+.markdown-body h3 {
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #312e81; /* Indigo-900 */
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.markdown-body p {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  line-height: 1.625;
+}
+
+.markdown-body strong {
+  font-weight: 600;
+  color: #0f172a; /* Slate-900 */
+}
+
+.markdown-body em {
+  font-style: italic;
+}
+
+.markdown-body ul {
+  list-style-type: disc;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  padding-left: 1.4rem;
+}
+
+.markdown-body ol {
+  list-style-type: decimal;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  padding-left: 1.4rem;
+}
+
+.markdown-body li {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+  line-height: 1.5;
+}
+
+.markdown-body blockquote {
+  margin: 1rem 0;
+  padding-left: 1rem;
+  border-left: 4px solid #4f46e5; /* Indigo-600 */
+  color: #475569; /* Slate-600 */
+  background: #f8fafc;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-style: italic;
+}
+
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.75rem;
+  text-align: left;
+}
+
+.markdown-body th {
+  background-color: #f1f5f9;
+  color: #1e293b;
+  font-weight: 600;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #e2e8f0;
+}
+
+.markdown-body td {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+}
+
+.markdown-body tr:nth-child(even) td {
+  background-color: #f8fafc;
+}
+
+.markdown-body hr {
+  margin: 1.25rem 0;
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* ==========================================================================
+   ⭐ HIGH-FIDELITY COSMIC SPACE-DARK THEME OVERRIDES (ULTRA EYE-CATCHING) ⭐
+   ========================================================================== */
+.cosmic-theme {
+  background: radial-gradient(circle at 50% 0%, #060919 0%, #03040a 40%, #010204 100%) !important;
+  color: #f1f5f9 !important;
+}
+
+/* Glowing overlay background animation */
+.cosmic-theme::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 0),
+    radial-gradient(rgba(139, 92, 246, 0.05) 1px, transparent 0);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Main layouts and header transparency structure */
+.cosmic-theme header {
+  background: rgba(4, 7, 20, 0.75) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-color: rgba(99, 102, 241, 0.25) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+  z-index: 40;
+}
+
+/* Symmetrical layouts & containers styling */
+.cosmic-theme .bg-[#F8FAFC] {
+  background: transparent !important;
+}
+
+/* Glassmorphism card skin replacement rules */
+.cosmic-theme .bg-white,
+.cosmic-theme .premium-card,
+.cosmic-theme .glass-panel,
+.cosmic-theme div[class*="bg-white"],
+.cosmic-theme section[class*="bg-white"] {
+  background: rgba(9, 13, 28, 0.65) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-color: rgba(99, 102, 241, 0.18) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4) !important;
+  color: #e2e8f0 !important;
+}
+
+.cosmic-theme .premium-card:hover {
+  border-color: rgba(139, 92, 246, 0.45) !important;
+  box-shadow: 0 12px 40px rgba(99, 102, 241, 0.15) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Elegant Text overrides */
+.cosmic-theme h1,
+.cosmic-theme h2,
+.cosmic-theme h3,
+.cosmic-theme h4,
+.cosmic-theme h5,
+.cosmic-theme .text-slate-900,
+.cosmic-theme .text-slate-800,
+.cosmic-theme .text-slate-950,
+.cosmic-theme [class*="text-slate-900"],
+.cosmic-theme [class*="text-slate-800"] {
+  color: #f8fafc !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.cosmic-theme .text-slate-700,
+.cosmic-theme .text-slate-600,
+.cosmic-theme .text-slate-500,
+.cosmic-theme .text-slate-400,
+.cosmic-theme [class*="text-slate-600"],
+.cosmic-theme [class*="text-slate-500"] {
+  color: #94a3b8 !important;
+}
+
+/* Nav components subtab bars */
+.cosmic-theme .bg-white\/90 {
+  background: rgba(5, 8, 22, 0.8) !important;
+  border-color: rgba(99, 102, 241, 0.25) !important;
+}
+
+/* Scrollbars customized in Cosmic Dark */
+.cosmic-theme .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.3) !important;
+}
+.cosmic-theme .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.5) !important;
+}
+
+/* Control elements, sliders and inputs */
+.cosmic-theme input[type="text"],
+.cosmic-theme input {
+  background: rgba(15, 23, 42, 0.65) !important;
+  border-color: rgba(99, 102, 241, 0.3) !important;
+  color: #ffffff !important;
+}
+.cosmic-theme input[type="text"]:focus {
+  border-color: rgba(139, 92, 246, 0.6) !important;
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.25) !important;
+}
+
+/* Badges and tags adjustments */
+.cosmic-theme .bg-slate-50,
+.cosmic-theme .bg-slate-100 {
+  background: rgba(30, 41, 59, 0.5) !important;
+  color: #cbd5e1 !important;
+}
+
+.cosmic-theme .border-slate-100,
+.cosmic-theme .border-slate-200,
+.cosmic-theme .border-slate-200\/80 {
+  border-color: rgba(99, 102, 241, 0.15) !important;
+}
+
+/* Table cells in reports and databases */
+.cosmic-theme td {
+  border-color: rgba(99, 102, 241, 0.12) !important;
+  color: #cbd5e1 !important;
+}
+.cosmic-theme th {
+  background-color: rgba(15, 23, 42, 0.8) !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(99, 102, 241, 0.15) !important;
+}
+.cosmic-theme tr:nth-child(even) td {
+  background-color: rgba(15, 23, 42, 0.3) !important;
+}
+
+/* Custom styles for charts or custom nested elements inside submodules */
+.cosmic-theme select {
+  background: rgba(15, 23, 42, 0.85) !important;
+  color: #ffffff !important;
+  border-color: rgba(99, 102, 241, 0.35) !important;
+}
+
+.cosmic-theme .text-slate-400 {
+  color: #64748b !important;
+}
+
+/* Recharts grid/text styles configuration adaptiveness */
+.cosmic-theme .recharts-cartesian-grid-horizontal line,
+.cosmic-theme .recharts-cartesian-grid-vertical line {
+  stroke: rgba(99, 102, 241, 0.15) !important;
+}
+.cosmic-theme .recharts-text {
+  fill: #94a3b8 !important;
+}
+
+/* Markdown overrides for high visual outstanding in cosmic dark mode */
+.cosmic-theme .markdown-body {
+  color: #cbd5e1 !important;
+}
+.cosmic-theme .markdown-body h1,
+.cosmic-theme .markdown-body h2,
+.cosmic-theme .markdown-body h3 {
+  color: #ffffff !important;
+  text-shadow: 0 0 12px rgba(139, 92, 246, 0.25) !important;
+  border-color: rgba(99, 102, 241, 0.25) !important;
+}
+.cosmic-theme .markdown-body th {
+  background-color: rgba(23, 37, 84, 0.6) !important;
+}
+.cosmic-theme .markdown-body blockquote {
+  background-color: rgba(30, 41, 59, 0.35) !important;
+  border-left-color: #8b5cf6 !important;
+}
+
+/* Buttons in Cosmic Mode */
+.cosmic-theme button[class*="hover:bg-slate-50"]:hover {
+  background: rgba(30, 41, 59, 0.45) !important;
+  border-color: rgba(139, 92, 246, 0.35) !important;
+}
+
+/* Toggle state highlights for daily list items or heatmap boxes */
+.cosmic-theme .bg-emerald-50 {
+  background: rgba(16, 185, 129, 0.1) !important;
+  color: #34d399 !important;
+}
+.cosmic-theme .bg-red-50 {
+  background: rgba(239, 68, 68, 0.1) !important;
+  color: #f87171 !important;
+}
+
+/* Podcast and custom interactive elements cards */
+.cosmic-theme .bg-slate-50\/50 {
+  background-color: rgba(15, 23, 42, 0.4) !important;
+}
+
+/* ==========================================================================
+   🌸 THEME: SOFT LAVENDER GLASS (輕透薰衣草琉璃版 - HIGH EYE-CATCHING LIGHT) 🌸
+   ========================================================================== */
+.theme-lavender {
+  background: radial-gradient(circle at 50% 0%, #fbf9ff 0%, #f5f0ff 45%, #ecf2ff 100%) !important;
+  color: #1e1b4b !important;
+}
+
+.theme-lavender header {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-color: rgba(139, 92, 246, 0.2) !important;
+  box-shadow: 0 10px 40px rgba(139, 92, 246, 0.06) !important;
+}
+
+.theme-lavender .bg-white,
+.theme-lavender .premium-card,
+.theme-lavender .glass-panel,
+.theme-lavender div[class*="bg-white"],
+.theme-lavender section[class*="bg-white"],
+.theme-lavender .bento-glass-card {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(139, 92, 246, 0.16) !important;
+  box-shadow: 0 15px 45px rgba(139, 92, 246, 0.035) !important;
+  color: #2e2a5c !important;
+}
+
+.theme-lavender .premium-card:hover,
+.theme-lavender .interactive-bento:hover {
+  border-color: rgba(139, 92, 246, 0.45) !important;
+  box-shadow: 0 18px 50px rgba(139, 92, 246, 0.08) !important;
+  transform: translateY(-3px) scale(1.005) !important;
+}
+
+.theme-lavender h1,
+.theme-lavender h2,
+.theme-lavender h3,
+.theme-lavender h4,
+.theme-lavender h5 {
+  color: #1e1b4b !important;
+}
+
+.theme-lavender .text-slate-900,
+.theme-lavender .text-slate-800,
+.theme-lavender .text-slate-950,
+.theme-lavender [class*="text-slate-900"] {
+  color: #1e1b4b !important;
+}
+
+.theme-lavender .text-slate-600,
+.theme-lavender .text-slate-500,
+.theme-lavender .text-slate-400 {
+  color: #5b5694 !important;
+}
+
+.theme-lavender input[type="text"],
+.theme-lavender input {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(139, 92, 246, 0.25) !important;
+  color: #1e1b4b !important;
+}
+
+.theme-lavender input[type="text"]:focus {
+  border-color: rgba(139, 92, 246, 0.6) !important;
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.15) !important;
+}
+
+.theme-lavender .bg-slate-50,
+.theme-lavender .bg-slate-100 {
+  background: #f3eeff !important;
+  color: #634fc9 !important;
+}
+
+.theme-lavender .border-slate-100,
+.theme-lavender .border-slate-200 {
+  border-color: rgba(139, 92, 246, 0.12) !important;
+}
+
+/* ==========================================================================
+   ⚡ THEME: NEO-BRUTALISM (極致新粗獷主義 - MAXIMUM CONTRAST & DARING) ⚡
+   ========================================================================== */
+.theme-brutal {
+  background: #fffdf5 !important;
+  color: #111116 !important;
+  font-family: "JetBrains Mono", monospace !important;
+}
+
+.theme-brutal header {
+  background: #fffdf5 !important;
+  border: 3px solid #111116 !important;
+  box-shadow: 4px 4px 0px 0px #4f46e5 !important; /* Premium Indigo shadow instead of harsh black */
+  margin: 12px !important;
+  border-radius: 12px !important;
+}
+
+.theme-brutal .bg-white,
+.theme-brutal .premium-card,
+.theme-brutal .glass-panel,
+.theme-brutal div[class*="bg-white"],
+.theme-brutal section[class*="bg-white"],
+.theme-brutal .bento-glass-card {
+  background: #ffffff !important;
+  border: 3px solid #111116 !important;
+  box-shadow: 5px 5px 0px 0px #4f46e5 !important; /* Premium Indigo shadow */
+  border-radius: 16px !important;
+  color: #111116 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.theme-brutal .premium-card:hover,
+.theme-brutal .interactive-bento:hover {
+  transform: translate(-3px, -3px) !important;
+  box-shadow: 8px 8px 0px 0px #ec4899 !important; /* Energetic Hot Pink hover offset shadow matching top bar! */
+  border-color: #111116 !important;
+}
+
+.theme-brutal h1,
+.theme-brutal h2,
+.theme-brutal h3,
+.theme-brutal h4,
+.theme-brutal h5,
+.theme-brutal .text-slate-900,
+.theme-brutal .text-slate-800,
+.theme-brutal [class*="text-slate-900"] {
+  color: #111116 !important;
+  font-family: inherit !important;
+  text-transform: uppercase;
+  font-weight: 900 !important;
+}
+
+.theme-brutal .text-slate-600,
+.theme-brutal .text-slate-500,
+.theme-brutal .text-slate-400 {
+  color: #2e2e38 !important;
+  font-weight: 600 !important;
+}
+
+.theme-brutal input[type="text"],
+.theme-brutal input {
+  background: #ffffff !important;
+  border: 3px solid #111116 !important;
+  box-shadow: 3px 3px 0px 0px #4f46e5 !important;
+  color: #111116 !important;
+  border-radius: 8px !important;
+}
+
+.theme-brutal input[type="text"]:focus {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px 0px #ec4899 !important; /* Hot Pink focus shadow */
+}
+
+.theme-brutal .bg-slate-50,
+.theme-brutal .bg-slate-100 {
+  background: #eef2ff !important;
+  border: 2px solid #111116 !important;
+  color: #111116 !important;
+  font-weight: 700 !important;
+  border-radius: 6px !important;
+}
+
+.theme-brutal button[class*="bg-indigo-600"],
+.theme-brutal button[class*="bg-gradient-to-r"] {
+  background: #6366f1 !important;
+  border: 2px solid #111116 !important;
+  box-shadow: 3px 3px 0px 0px #4f46e5 !important;
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  border-radius: 8px !important;
+}
+
+.theme-brutal button:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px 0px #ec4899 !important; /* Hot Pink hover shadow */
+}
+
+.theme-brutal button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px 0px #4f46e5 !important;
+}
+
+.theme-brutal .border-slate-100,
+.theme-brutal .border-slate-200 {
+  border-color: #111116 !important;
+}
+
+/* ==========================================================================
+   🚀 UI/UX PRO MAX PREMIUM DESIGN SYSTEM UTILITIES 🚀
+   ========================================================================== */
+
+/* Glowing border highlights */
+.glow-border {
+  position: relative;
+}
+.glow-border::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(90deg, #6366f1, #c084fc, #6366f1);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  padding: 1px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.glow-border:hover::after {
+  opacity: 1;
+}
+
+/* Glassmorphic card custom class */
+.bento-glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  backdrop-filter: blur(20px);
+}
+.dark .bento-glass-card {
+  background: rgba(10, 15, 30, 0.65);
+  border: 1px solid rgba(99, 102, 241, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Radiant holographic gradients */
+.gradient-text-pro {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.dark .gradient-text-pro {
+  background: linear-gradient(135deg, #a5b4fc 0%, #c084fc 50%, #f472b6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Accent neon rings */
+.neon-pulse-green {
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+  animation: pulse-ring 2s infinite ease-in-out;
+}
+.neon-pulse-red {
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.4);
+  animation: pulse-ring 2s infinite ease-in-out;
+}
+.neon-pulse-indigo {
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.45);
+  animation: pulse-ring 2s infinite ease-in-out;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.85; }
+}
+
+/* Interactive custom card hover transition */
+.interactive-bento {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.interactive-bento:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 12px 40px rgba(99, 102, 241, 0.12);
+}
+.dark .interactive-bento:hover {
+  box-shadow: 0 15px 45px rgba(99, 102, 241, 0.25);
+}
+
+
+
